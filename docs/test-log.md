@@ -17,3 +17,8 @@
 | Type check and build | Pass |
 
 Not tested: a real phone, the real Sheet and Drive, airplane mode with the installed app, a real camera, iPhone camera behaviour, the Drive permission screen.
+
+## Photo reading fix after an iPhone report (2026-12-03)
+Asaph tried a photo on an iPhone and saw "Could not use that picture". The cause is not known, because I cannot run an iPhone here. The picture reader now tries three ways in turn (image element, createImageBitmap with the rotate option, createImageBitmap with no options), keeps the photo even if the phone will not keep a draft copy, and the messages now say which step failed.
+Tested in the browser pane: a 4032 by 3024 JPEG (iPhone size) shrinks to 1280 wide, a file with an empty type is accepted, and a broken file shows a message listing why each way failed, without a crash.
+Not tested: the same picture on the iPhone.

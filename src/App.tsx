@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   COUNTER_MAX,
   DRIVETRAINS,
   EMPTY,
   MAX_PHOTOS,
   problems,
-} from './config';
-import type { NumberKey, TickKey, Values } from './config';
+} from "./config";
+import type { NumberKey, TickKey, Values } from "./config";
 import {
   deletePhoto,
   draftKey,
@@ -14,16 +14,16 @@ import {
   putPhoto,
   recordKey,
   shrink,
-} from './photos';
-import { fetchTeams, runQueue, startSender } from './send';
+} from "./photos";
+import { fetchTeams, runQueue, startSender } from "./send";
 import {
   addRecord,
   loadDraft,
   savePasscode,
   saveDraft,
   useStore,
-} from './store';
-import type { SavedRecord } from './store';
+} from "./store";
+import type { SavedRecord } from "./store";
 
 interface DraftPhoto {
   slot: number;
@@ -32,7 +32,7 @@ interface DraftPhoto {
 }
 
 function newId(): string {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
     return crypto.randomUUID();
   }
   return `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
@@ -109,41 +109,43 @@ function Tick({
       </span>
       <button
         type="button"
-        className={`tick ${on ? 'on' : ''}`}
+        className={`tick ${on ? "on" : ""}`}
         aria-pressed={on}
         aria-label={label}
         onClick={() => onChange(!on)}
       >
-        {on ? 'Yes' : 'No'}
+        {on ? "Yes" : "No"}
       </button>
     </div>
   );
 }
 
 function PasscodeBox() {
-  const message = useStore(s => s.passcodeMessage);
-  const [text, setText] = useState('');
+  const message = useStore((s) => s.passcodeMessage);
+  const [text, setText] = useState("");
   return (
     <form
       className="passcode"
-      onSubmit={e => {
+      onSubmit={(e) => {
         e.preventDefault();
-        if (text.trim() === '') return;
+        if (text.trim() === "") return;
         savePasscode(text);
-        setText('');
+        setText("");
         void fetchTeams();
         void runQueue();
       }}
     >
-      <p>{message || 'Enter the pit passcode to load teams and send records.'}</p>
+      <p>
+        {message || "Enter the pit passcode to load teams and send records."}
+      </p>
       <input
         type="password"
         autoComplete="off"
         aria-label="Pit passcode"
         value={text}
-        onChange={e => setText(e.target.value)}
+        onChange={(e) => setText(e.target.value)}
       />
-      <button type="submit" disabled={text.trim() === ''}>
+      <button type="submit" disabled={text.trim() === ""}>
         Save passcode
       </button>
     </form>
@@ -151,40 +153,40 @@ function PasscodeBox() {
 }
 
 function recordStatus(r: SavedRecord): { text: string; tone: string } {
-  const sent = r.photos.filter(p => p === 'sent').length;
-  const failed = r.photos.filter(p => p === 'failed').length;
-  if (r.status === 'rejected') {
-    return { text: `Not accepted by the Sheet: ${r.message}`, tone: 'bad' };
+  const sent = r.photos.filter((p) => p === "sent").length;
+  const failed = r.photos.filter((p) => p === "failed").length;
+  if (r.status === "rejected") {
+    return { text: `Not accepted by the Sheet: ${r.message}`, tone: "bad" };
   }
-  if (r.status === 'waiting') {
+  if (r.status === "waiting") {
     return {
-      text: `Waiting to send${r.message ? `: ${r.message}` : ''}`,
-      tone: 'wait',
+      text: `Waiting to send${r.message ? `: ${r.message}` : ""}`,
+      tone: "wait",
     };
   }
-  if (r.photos.length === 0) return { text: 'Sent to the Sheet', tone: 'good' };
+  if (r.photos.length === 0) return { text: "Sent to the Sheet", tone: "good" };
   if (sent + failed === r.photos.length) {
     return failed > 0
       ? {
-          text: `Sent. ${failed} photo${failed === 1 ? '' : 's'} could not be sent${r.message ? ` (${r.message})` : ''}`,
-          tone: 'bad',
+          text: `Sent. ${failed} photo${failed === 1 ? "" : "s"} could not be sent${r.message ? ` (${r.message})` : ""}`,
+          tone: "bad",
         }
       : {
-          text: `Sent, with ${sent} photo${sent === 1 ? '' : 's'}`,
-          tone: 'good',
+          text: `Sent, with ${sent} photo${sent === 1 ? "" : "s"}`,
+          tone: "good",
         };
   }
   return {
-    text: `Sent. Photos waiting: ${sent} of ${r.photos.length} sent${r.message ? ` (${r.message})` : ''}`,
-    tone: 'wait',
+    text: `Sent. Photos waiting: ${sent} of ${r.photos.length} sent${r.message ? ` (${r.message})` : ""}`,
+    tone: "wait",
   };
 }
 
 export default function App() {
-  const records = useStore(s => s.records);
-  const teams = useStore(s => s.teams);
-  const needPasscode = useStore(s => s.needPasscode);
-  const sending = useStore(s => s.sending);
+  const records = useStore((s) => s.records);
+  const teams = useStore((s) => s.teams);
+  const needPasscode = useStore((s) => s.needPasscode);
+  const sending = useStore((s) => s.sending);
 
   const [values, setValues] = useState<Values>(() => ({
     ...EMPTY,
@@ -196,8 +198,8 @@ export default function App() {
     recordId: string;
     snapshot: string;
   } | null>(null);
-  const [notice, setNotice] = useState('');
-  const [error, setError] = useState('');
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -205,8 +207,8 @@ export default function App() {
     startSender();
     const on = () => setOnline(true);
     const off = () => setOnline(false);
-    window.addEventListener('online', on);
-    window.addEventListener('offline', off);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
     // Bring back any photos that were added before the page was closed.
     void (async () => {
       const back: DraftPhoto[] = [];
@@ -221,8 +223,8 @@ export default function App() {
       if (back.length > 0) setPhotos(back);
     })();
     return () => {
-      window.removeEventListener('online', on);
-      window.removeEventListener('offline', off);
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
     };
   }, []);
 
@@ -231,7 +233,7 @@ export default function App() {
   }, [values]);
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
-    setValues(v => ({ ...v, [key]: value }));
+    setValues((v) => ({ ...v, [key]: value }));
   };
   const num = (key: NumberKey) => ({
     value: values[key],
@@ -244,11 +246,11 @@ export default function App() {
   });
 
   const snapshot = useMemo(
-    () => JSON.stringify([values, photos.map(p => p.slot)]),
+    () => JSON.stringify([values, photos.map((p) => p.slot)]),
     [values, photos],
   );
   const committed = lastCommit
-    ? records.find(r => r.recordId === lastCommit.recordId)
+    ? records.find((r) => r.recordId === lastCommit.recordId)
     : undefined;
 
   function clearForm(message: string) {
@@ -260,7 +262,7 @@ export default function App() {
     // Only the scouter name stays.
     setValues({ ...EMPTY, scouter: values.scouter });
     setLastCommit(null);
-    setError('');
+    setError("");
     setNotice(message);
     window.scrollTo({ top: 0 });
   }
@@ -270,16 +272,16 @@ export default function App() {
   useEffect(() => {
     if (
       lastCommit &&
-      committed?.status === 'confirmed' &&
+      committed?.status === "confirmed" &&
       snapshot === lastCommit.snapshot
     ) {
-      const waiting = committed.photos.filter(p => p === 'pending').length;
+      const waiting = committed.photos.filter((p) => p === "pending").length;
       clearForm(
         waiting > 0
-          ? `Sent to the Sheet. Form cleared for the next team. ${waiting} photo${waiting === 1 ? ' is' : 's are'} still sending.`
-          : 'Sent to the Sheet. Form cleared for the next team.',
+          ? `Sent to the Sheet. Form cleared for the next team. ${waiting} photo${waiting === 1 ? " is" : "s are"} still sending.`
+          : "Sent to the Sheet. Form cleared for the next team.",
       );
-    } else if (lastCommit && committed?.status === 'rejected') {
+    } else if (lastCommit && committed?.status === "rejected") {
       // The Sheet said no. Keep the form and the message so the scout decides.
       setLastCommit(null);
       setError(`The Sheet did not accept this record: ${committed.message}`);
@@ -288,42 +290,53 @@ export default function App() {
   }, [committed?.status, snapshot, lastCommit]);
 
   const missing = problems(values);
-  const teamName = teams.find(t => String(t.number) === values.teamNumber)?.name;
+  const teamName = teams.find(
+    (t) => String(t.number) === values.teamNumber,
+  )?.name;
   const alreadyOnPhone = records.some(
-    r =>
+    (r) =>
       String(r.teamNumber) === values.teamNumber.trim() &&
-      r.status !== 'rejected' &&
+      r.status !== "rejected" &&
       r.recordId !== lastCommit?.recordId,
   );
 
   async function addPhoto(file: File | undefined) {
     if (!file) return;
-    setError('');
-    const slot = [1, 2, 3].find(s => !photos.some(p => p.slot === s));
+    setError("");
+    const slot = [1, 2, 3].find((s) => !photos.some((p) => p.slot === s));
     if (!slot) return;
+    let small: Blob;
     try {
-      const small = await shrink(file);
-      await putPhoto(draftKey(slot), small);
-      setPhotos(p => [
-        ...p,
-        { slot, blob: small, url: URL.createObjectURL(small) },
-      ]);
-    } catch {
-      setError('Could not use that picture. Try taking it again.');
+      small = await shrink(file);
+    } catch (e) {
+      setError(
+        `Could not use that picture. Try taking it again. (${(e as Error).message})`,
+      );
+      return;
     }
+    try {
+      // Keeps the picture if the page is closed before saving. Not essential.
+      await putPhoto(draftKey(slot), small);
+    } catch {
+      // The picture still works. It just would not survive closing the page.
+    }
+    setPhotos((p) => [
+      ...p,
+      { slot, blob: small, url: URL.createObjectURL(small) },
+    ]);
   }
 
   function removePhoto(p: DraftPhoto) {
     URL.revokeObjectURL(p.url);
     void deletePhoto(draftKey(p.slot));
-    setPhotos(list => list.filter(x => x.slot !== p.slot));
+    setPhotos((list) => list.filter((x) => x.slot !== p.slot));
   }
 
   async function save() {
     if (missing.length > 0 || busy) return;
     setBusy(true);
-    setError('');
-    setNotice('');
+    setError("");
+    setNotice("");
     try {
       const recordId = newId();
       // Pictures first, so a record never points at a picture that is not stored.
@@ -335,11 +348,11 @@ export default function App() {
         teamNumber: Number(values.teamNumber.trim()),
         values,
         scoutedAt: new Date().toISOString(),
-        status: 'waiting',
-        message: '',
+        status: "waiting",
+        message: "",
         attempts: 0,
         // Photos are numbered in the order they are shown.
-        photos: photos.map(() => 'pending' as const),
+        photos: photos.map(() => "pending" as const),
       };
       // Rename the stored pictures to 1, 2, 3 in the order shown.
       for (let i = 0; i < photos.length; i++) {
@@ -349,30 +362,30 @@ export default function App() {
       }
       if (!addRecord(record)) {
         setError(
-          'NOT SAVED on this phone. Do not close this page. Write the details down or try again.',
+          "NOT SAVED on this phone. Do not close this page. Write the details down or try again.",
         );
         return;
       }
       setLastCommit({ recordId, snapshot });
       void runQueue();
     } catch {
-      setError('NOT SAVED on this phone. Try again.');
+      setError("NOT SAVED on this phone. Try again.");
     } finally {
       setBusy(false);
     }
   }
 
   const pending = records.filter(
-    r => r.status === 'waiting' || r.photos.includes('pending'),
+    (r) => r.status === "waiting" || r.photos.includes("pending"),
   ).length;
 
   return (
     <main>
       <header>
         <h1>Pit scouting</h1>
-        <p className={online ? 'net on' : 'net off'}>
-          {online ? 'Online' : 'No internet'}
-          {pending > 0 ? `. Not fully sent: ${pending}` : ''}
+        <p className={online ? "net on" : "net off"}>
+          {online ? "Online" : "No internet"}
+          {pending > 0 ? `. Not fully sent: ${pending}` : ""}
         </p>
       </header>
 
@@ -389,10 +402,10 @@ export default function App() {
           {teams.length > 0 ? (
             <select
               value={values.teamNumber}
-              onChange={e => set('teamNumber', e.target.value)}
+              onChange={(e) => set("teamNumber", e.target.value)}
             >
               <option value="">Choose a team</option>
-              {teams.map(t => (
+              {teams.map((t) => (
                 <option key={t.number} value={String(t.number)}>
                   {t.number} {t.name}
                 </option>
@@ -404,7 +417,7 @@ export default function App() {
               inputMode="numeric"
               placeholder="Type the team number"
               value={values.teamNumber}
-              onChange={e => set('teamNumber', e.target.value)}
+              onChange={(e) => set("teamNumber", e.target.value)}
             />
           )}
         </label>
@@ -425,26 +438,26 @@ export default function App() {
             maxLength={30}
             autoComplete="off"
             value={values.scouter}
-            onChange={e => set('scouter', e.target.value)}
+            onChange={(e) => set("scouter", e.target.value)}
           />
         </label>
       </Card>
 
       <Card title="Drivetrain">
         <div className="choices" role="group" aria-label="Drivetrain">
-          {DRIVETRAINS.map(d => (
+          {DRIVETRAINS.map((d) => (
             <button
               key={d}
               type="button"
-              className={values.drivetrain === d ? 'on' : ''}
+              className={values.drivetrain === d ? "on" : ""}
               aria-pressed={values.drivetrain === d}
-              onClick={() => set('drivetrain', d)}
+              onClick={() => set("drivetrain", d)}
             >
               {d}
             </button>
           ))}
         </div>
-        <Counter label="Motors driving it" {...num('driveMotors')} />
+        <Counter label="Motors driving it" {...num("driveMotors")} />
         <label className="field">
           <span className="label">Drivetrain ratio</span>
           <input
@@ -452,7 +465,7 @@ export default function App() {
             maxLength={20}
             placeholder="for example 12:1"
             value={values.driveRatio}
-            onChange={e => set('driveRatio', e.target.value)}
+            onChange={(e) => set("driveRatio", e.target.value)}
           />
         </label>
       </Card>
@@ -464,43 +477,46 @@ export default function App() {
             type="text"
             maxLength={100}
             value={values.launcher}
-            onChange={e => set('launcher', e.target.value)}
+            onChange={(e) => set("launcher", e.target.value)}
           />
         </label>
-        <Counter label="Motors on the shooter" {...num('shooterMotors')} />
-        <Tick label="Hooded shooter" {...tick('hooded')} />
-        <Tick label="Adjustable hood" {...tick('adjustableHood')} />
-        <Tick label="Double flywheel shooter" {...tick('doubleFlywheel')} />
-        <Tick label="Other launcher type" {...tick('otherLauncher')} />
-        <Counter label="Elements it can hold" {...num('holds')} />
-        <Tick label="Shoots while moving" {...tick('shootWhileMoving')} />
-        <Tick label="Automatic aiming or vision" {...tick('autoAim')} />
+        <Counter label="Motors on the shooter" {...num("shooterMotors")} />
+        <Tick label="Hooded shooter" {...tick("hooded")} />
+        <Tick label="Adjustable hood" {...tick("adjustableHood")} />
+        <Tick label="Double flywheel shooter" {...tick("doubleFlywheel")} />
+        <Tick label="Other launcher type" {...tick("otherLauncher")} />
+        <Counter label="Elements it can hold" {...num("holds")} />
+        <Tick label="Shoots while moving" {...tick("shootWhileMoving")} />
+        <Tick label="Automatic aiming or vision" {...tick("autoAim")} />
       </Card>
 
       <Card title="Intake from FLOWER">
-        <Tick label="Left" {...tick('intakeLeft')} />
-        <Tick label="Top" {...tick('intakeTop')} />
-        <Tick label="Bottom" {...tick('intakeBottom')} />
-        <Tick label="Right" {...tick('intakeRight')} />
+        <Tick label="Left" {...tick("intakeLeft")} />
+        <Tick label="Top" {...tick("intakeTop")} />
+        <Tick label="Bottom" {...tick("intakeBottom")} />
+        <Tick label="Right" {...tick("intakeRight")} />
       </Card>
 
       <Card title="Auto">
-        <Tick label="Can leave the wall" {...tick('autoLeave')} />
-        <Tick label="Can park" {...tick('autoPark')} />
-        <Counter label="Launches it says it can make" {...num('autoLaunches')} />
+        <Tick label="Can leave the wall" {...tick("autoLeave")} />
+        <Tick label="Can park" {...tick("autoPark")} />
+        <Counter
+          label="Launches it says it can make"
+          {...num("autoLaunches")}
+        />
       </Card>
 
       <Card title="Teleop and end game">
         <Counter
           label="Launches per match it expects"
-          {...num('teleLaunches')}
+          {...num("teleLaunches")}
         />
-        <Tick label="Can park at the end" {...tick('endPark')} />
-        <Tick label="Can play defence" {...tick('playsDefence')} />
+        <Tick label="Can park at the end" {...tick("endPark")} />
+        <Tick label="Can play defence" {...tick("playsDefence")} />
         <Tick
           label="Can over-possess"
           hint="Can it hold more elements than the limit?"
-          {...tick('overPossess')}
+          {...tick("overPossess")}
         />
       </Card>
 
@@ -511,14 +527,14 @@ export default function App() {
           aria-label="Comment"
           placeholder="What stood out? 200 characters at most."
           value={values.comment}
-          onChange={e => set('comment', e.target.value)}
+          onChange={(e) => set("comment", e.target.value)}
         />
         <small>{values.comment.length} of 200</small>
       </Card>
 
       <Card title={`Photos (up to ${MAX_PHOTOS})`}>
         <div className="photos">
-          {photos.map(p => (
+          {photos.map((p) => (
             <figure key={p.slot}>
               <img src={p.url} alt={`Robot photo ${p.slot}`} />
               <button type="button" onClick={() => removePhoto(p)}>
@@ -535,9 +551,9 @@ export default function App() {
               accept="image/*"
               capture="environment"
               hidden
-              onChange={e => {
+              onChange={(e) => {
                 void addPhoto(e.target.files?.[0]);
-                e.target.value = '';
+                e.target.value = "";
               }}
             />
             <button
@@ -553,26 +569,24 @@ export default function App() {
 
       <section className="save">
         {missing.length > 0 && (
-          <p className="banner wait">Still needed: {missing.join(', ')}</p>
+          <p className="banner wait">Still needed: {missing.join(", ")}</p>
         )}
         {error && (
           <p className="banner bad" role="alert">
             {error}
           </p>
         )}
-        {lastCommit && committed && committed.status === 'waiting' && (
+        {lastCommit && committed && committed.status === "waiting" && (
           <div className="banner wait">
-            <strong>NOT SENT YET.</strong> Saved on this phone.{' '}
-            {committed.message
-              ? `${committed.message}. `
-              : 'Sending now. '}
+            <strong>NOT SENT YET.</strong> Saved on this phone.{" "}
+            {committed.message ? `${committed.message}. ` : "Sending now. "}
             The form stays filled until the Sheet confirms.
             <button
               type="button"
               className="secondary"
               onClick={() =>
                 clearForm(
-                  'Form cleared. The record is saved on this phone and will send when internet is back.',
+                  "Form cleared. The record is saved on this phone and will send when internet is back.",
                 )
               }
             >
@@ -587,20 +601,20 @@ export default function App() {
           disabled={missing.length > 0 || busy || !!lastCommit}
           onClick={() => void save()}
         >
-          {busy ? 'Saving...' : lastCommit ? 'Sending...' : 'Save and send'}
+          {busy ? "Saving..." : lastCommit ? "Sending..." : "Save and send"}
         </button>
       </section>
 
       <Card title="Saved on this phone">
         {records.length === 0 && <small>Nothing saved yet.</small>}
         <ul className="records">
-          {[...records].reverse().map(r => {
+          {[...records].reverse().map((r) => {
             const s = recordStatus(r);
-            const name = teams.find(t => t.number === r.teamNumber)?.name;
+            const name = teams.find((t) => t.number === r.teamNumber)?.name;
             return (
               <li key={r.recordId} className={s.tone}>
                 <strong>
-                  {r.teamNumber} {name ?? ''}
+                  {r.teamNumber} {name ?? ""}
                 </strong>
                 <span>{s.text}</span>
               </li>
@@ -614,7 +628,7 @@ export default function App() {
             disabled={sending}
             onClick={() => void runQueue()}
           >
-            {sending ? 'Sending...' : 'Send now'}
+            {sending ? "Sending..." : "Send now"}
           </button>
         )}
       </Card>
