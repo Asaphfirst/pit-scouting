@@ -50,3 +50,9 @@ Not tested: the real Sheet and a real phone.
 ## Possession section (2026-12-03)
 Browser pane: the Launcher section no longer has Elements it can hold, the new Possession section has Elements it can hold and Can over-possess with its hint, and Teleop no longer has the over-possess tick. Type check and build pass. No Sheet change.
 Not tested: a real phone.
+
+## Auto paths (2026-12-03)
+Sheet script, node with a pretend Sheet and Drive: 44 checks pass. New: a path is saved with its label in the Auto Paths cell, its file is named path1 and kept apart from photo 1, the same path sent twice adds no second link, path 5 is allowed and path 6 refused, a label over 60 characters is refused, a non-JPEG path is refused, a path before its record is told to retry, photos column untouched, a missing Auto Paths heading is filled in. 17 match stats checks still pass.
+Browser pane, pretend network and passcode, nothing sent to the real Sheet: Add a path makes tabs Path 1 and Path 2, dragging the robot in Start spot mode moves it with no line, Draw path leaves a line with an arrow (50 points for a fast burst of moves), a second drag makes a second line, Shooting spot adds numbered markers and tapping one removes it, Undo and Clear are available. A save sends the record then two path pictures (JPEG, 902 by 911 pixels, about 70 KB, correct labels), marks both sent and clears the form (drawings gone). A path picture that cannot send stays pending with a message, the next team's record still sends, and the picture sends after internet returns. I looked at the picture: field, dashed line, arrow, start dot, numbered shooting spots, robot.
+Found and fixed in testing: fast finger moves lost the lines and label, because each update built on an older copy.
+Not tested: a real finger on an iPhone (does the thumb hide the robot, is the handle easy to grab), the real Sheet and Drive, the Home Screen app offline.

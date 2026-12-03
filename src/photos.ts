@@ -58,6 +58,8 @@ export const deletePhoto = (key: string) =>
   run("readwrite", (s) => s.delete(key));
 
 export const draftKey = (slot: number) => `draft:${slot}`;
+export const pathKey = (recordId: string, index: number) =>
+  `path:${recordId}:${index}`;
 export const recordKey = (recordId: string, slot: number) =>
   `rec:${recordId}:${slot}`;
 

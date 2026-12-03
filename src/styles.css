@@ -374,3 +374,166 @@ li.bad {
   padding: 12px;
   color: var(--muted);
 }
+
+/* Auto paths */
+.paths {
+  display: grid;
+  gap: 12px;
+}
+
+.path-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.path-tabs button,
+.path-actions button,
+.rot button {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #aab4c3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.path-tabs button.on {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.path-tabs button.add {
+  border-style: dashed;
+}
+
+.path-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.path-actions .danger {
+  grid-column: 1 / -1;
+  color: var(--bad);
+  border-color: #fca5a5;
+}
+
+.path-actions button:disabled {
+  opacity: 0.45;
+}
+
+.rot {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.board {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.board.draw {
+  border-color: #0e7c74;
+}
+
+.board.shoot {
+  border-color: #f59e0b;
+}
+
+.board svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board .robot {
+  cursor: grab;
+}
+
+.board .robot rect {
+  fill: rgba(0, 47, 103, 0.3);
+  stroke: #002f67;
+  stroke-width: 8;
+}
+
+.board .robot .front {
+  fill: none;
+  stroke: #002f67;
+  stroke-width: 14;
+}
+
+.board .robot .chev {
+  fill: #002f67;
+}
+
+.board .handle {
+  cursor: grab;
+}
+
+.board .handle line {
+  stroke: #002f67;
+  stroke-width: 8;
+}
+
+.board .handle circle {
+  fill: #fff;
+  stroke: #002f67;
+  stroke-width: 8;
+}
+
+.board .handle circle.hit {
+  fill: rgba(0, 0, 0, 0);
+  stroke: none;
+}
+
+.board .trail .halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.board .trail .line {
+  fill: none;
+  stroke: #0e7c74;
+  stroke-width: 9;
+  stroke-dasharray: 30 20;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.board .trail .arrow,
+.board .trail .start-dot {
+  fill: #0e7c74;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.board .shot circle {
+  fill: #f59e0b;
+  stroke: #fff;
+  stroke-width: 7;
+}
+
+.board .shot text {
+  font: 700 40px sans-serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: #1a1a1a;
+}

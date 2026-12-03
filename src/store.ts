@@ -25,6 +25,10 @@ export interface SavedRecord {
   attempts: number;
   /** One entry per photo, in order (photo 1 first). */
   photos: PhotoState[];
+  /** One entry per auto path drawing, in order. Records from before paths existed have none. */
+  paths?: PhotoState[];
+  /** What the scout wrote for each path. */
+  pathLabels?: string[];
 }
 
 interface State {

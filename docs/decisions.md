@@ -41,3 +41,11 @@ Same pattern as the launcher: a dropdown (Mecanum, Tank, Swerve, Other) and a "D
 
 ## D12. Possession section (Asaph, 2026-12-03)
 "Elements it can hold" and "Can over-possess" now sit together in their own Possession section, so a scout can compare the two. Only the screen changed. The Sheet columns and the script are the same, so no script paste is needed. The Teleop section is now just called Teleop, because it no longer has an end game question.
+
+## D13. Auto paths (Asaph, 2026-12-03)
+A scout can draw up to 5 auto paths per team on the field picture (the same diagram as the match app). One robot only, as the students and Asaph asked. Based on Asaph's field planner: an 18 inch square robot on the 144 inch field, dragged to draw a trail, with a round handle to turn it.
+- Three things to draw: the start spot, the path (each drag is a line with an arrow at the end) and shooting spots (tap to add a numbered marker, tap again to remove it). Each path has a label of up to 60 characters.
+- While drawing, the numbers are kept on the phone. When the record is saved each path becomes a small JPEG (about 900 pixels wide, about 70 KB) and goes to the Sheet like a photo: records first, then pictures, kept until the Sheet confirms, a stuck picture never holds up other records.
+- In the Sheet: a new last column, Auto Paths, with one line per path ("Path 1: label" and the Drive link). It is after Source, so no existing column moves and the tab does not need emptying. The script fills in the heading only if that cell is empty.
+- Not stored: the coordinates of the lines. Pictures are enough for the coach for now. Coordinates could be added later as another column on the end.
+- Drag updates always build on the newest drawing. An early version lost lines when a finger moved quickly, because each move built on an older copy.

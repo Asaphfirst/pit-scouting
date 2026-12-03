@@ -7,12 +7,16 @@ import {
   MAX_PHOTOS,
   problems,
 } from "./config";
+import { PathEditor } from "./PathEditor";
+import { loadPaths, renderPathImage, savePaths } from "./paths";
+import type { AutoPath } from "./paths";
 import { TeamPicker } from "./TeamPicker";
 import type { NumberKey, TickKey, Values } from "./config";
 import {
   deletePhoto,
   draftKey,
   getPhoto,
+  pathKey,
   putPhoto,
   recordKey,
   shrink,
@@ -155,8 +159,10 @@ function PasscodeBox() {
 }
 
 function recordStatus(r: SavedRecord): { text: string; tone: string } {
-  const sent = r.photos.filter((p) => p === "sent").length;
-  const failed = r.photos.filter((p) => p === "failed").length;
+  // Photos and auto path drawings are both pictures sent after the record.
+  const pictures = [...r.photos, ...(r.paths ?? [])];
+  const sent = pictures.filter((p) => p === "sent").length;
+  const failed = pictures.filter((p) => p === "failed").length;
   if (r.status === "rejected") {
     return { text: `Not accepted by the Sheet: ${r.message}`, tone: "bad" };
   }
@@ -166,20 +172,20 @@ function recordStatus(r: SavedRecord): { text: string; tone: string } {
       tone: "wait",
     };
   }
-  if (r.photos.length === 0) return { text: "Sent to the Sheet", tone: "good" };
-  if (sent + failed === r.photos.length) {
+  if (pictures.length === 0) return { text: "Sent to the Sheet", tone: "good" };
+  if (sent + failed === pictures.length) {
     return failed > 0
       ? {
-          text: `Sent. ${failed} photo${failed === 1 ? "" : "s"} could not be sent${r.message ? ` (${r.message})` : ""}`,
+          text: `Sent. ${failed} picture${failed === 1 ? "" : "s"} could not be sent${r.message ? ` (${r.message})` : ""}`,
           tone: "bad",
         }
       : {
-          text: `Sent, with ${sent} photo${sent === 1 ? "" : "s"}`,
+          text: `Sent, with ${sent} picture${sent === 1 ? "" : "s"}`,
           tone: "good",
         };
   }
   return {
-    text: `Sent. Photos waiting: ${sent} of ${r.photos.length} sent${r.message ? ` (${r.message})` : ""}`,
+    text: `Sent. Pictures waiting: ${sent} of ${pictures.length} sent${r.message ? ` (${r.message})` : ""}`,
     tone: "wait",
   };
 }
@@ -200,6 +206,7 @@ export default function App() {
     return draft;
   });
   const [photos, setPhotos] = useState<DraftPhoto[]>([]);
+  const [paths, setPaths] = useState<AutoPath[]>(() => loadPaths());
   const [online, setOnline] = useState(() => navigator.onLine);
   const [lastCommit, setLastCommit] = useState<{
     recordId: string;
@@ -239,6 +246,10 @@ export default function App() {
     saveDraft(values);
   }, [values]);
 
+  useEffect(() => {
+    savePaths(paths);
+  }, [paths]);
+
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
   };
@@ -253,8 +264,8 @@ export default function App() {
   });
 
   const snapshot = useMemo(
-    () => JSON.stringify([values, photos.map((p) => p.slot)]),
-    [values, photos],
+    () => JSON.stringify([values, photos.map((p) => p.slot), paths]),
+    [values, photos, paths],
   );
   const committed = lastCommit
     ? records.find((r) => r.recordId === lastCommit.recordId)
@@ -266,6 +277,7 @@ export default function App() {
       void deletePhoto(draftKey(p.slot));
     }
     setPhotos([]);
+    setPaths([]);
     // Only the scouter name stays.
     setValues({ ...EMPTY, scouter: values.scouter });
     setLastCommit(null);
@@ -282,10 +294,12 @@ export default function App() {
       committed?.status === "confirmed" &&
       snapshot === lastCommit.snapshot
     ) {
-      const waiting = committed.photos.filter((p) => p === "pending").length;
+      const waiting = [...committed.photos, ...(committed.paths ?? [])].filter(
+        (p) => p === "pending",
+      ).length;
       clearForm(
         waiting > 0
-          ? `Sent to the Sheet. Form cleared for the next team. ${waiting} photo${waiting === 1 ? " is" : "s are"} still sending.`
+          ? `Sent to the Sheet. Form cleared for the next team. ${waiting} picture${waiting === 1 ? " is" : "s are"} still sending.`
           : "Sent to the Sheet. Form cleared for the next team.",
       );
     } else if (lastCommit && committed?.status === "rejected") {
@@ -369,6 +383,13 @@ export default function App() {
       for (const p of photos) {
         await putPhoto(recordKey(recordId, p.slot), p.blob);
       }
+      // Each auto path drawing becomes a small picture, kept on the phone like a photo.
+      for (let i = 0; i < paths.length; i++) {
+        await putPhoto(
+          pathKey(recordId, i + 1),
+          await renderPathImage(paths[i]),
+        );
+      }
       const record: SavedRecord = {
         recordId,
         teamNumber: Number(values.teamNumber.trim()),
@@ -379,6 +400,8 @@ export default function App() {
         attempts: 0,
         // Photos are numbered in the order they are shown.
         photos: photos.map(() => "pending" as const),
+        paths: paths.map(() => "pending" as const),
+        pathLabels: paths.map((p) => p.label.trim().slice(0, 60)),
       };
       // Rename the stored pictures to 1, 2, 3 in the order shown.
       for (let i = 0; i < photos.length; i++) {
@@ -402,7 +425,10 @@ export default function App() {
   }
 
   const pending = records.filter(
-    (r) => r.status === "waiting" || r.photos.includes("pending"),
+    (r) =>
+      r.status === "waiting" ||
+      r.photos.includes("pending") ||
+      (r.paths ?? []).includes("pending"),
   ).length;
 
   return (
@@ -556,6 +582,10 @@ export default function App() {
           label="Launches it says it can make"
           {...num("autoLaunches")}
         />
+      </Card>
+
+      <Card title="Auto paths">
+        <PathEditor paths={paths} onChange={setPaths} />
       </Card>
 
       <Card title="Teleop">
