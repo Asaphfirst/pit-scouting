@@ -31,3 +31,8 @@ Not tested: the same on the iPhone.
 ## Real phone and real Sheet (2026-12-03, Asaph)
 Photos first failed with "You do not have permission to call DriveApp.createFolder": the Sheet script had never been allowed to use Drive. After running authoriseDrive once and deploying a new version, Asaph confirmed on an iPhone that the pit app works: records and photos reach the Sheet and Drive. A photo that cannot send no longer blocks the records behind it.
 Not yet tested: airplane mode with the installed Home Screen app, several scouts at once.
+
+## Form changes, piece A (2026-12-03)
+Sheet script, node with a pretend Sheet: 30 checks pass (new: launcher type refused if not listed, no launcher chosen allowed, Other description saved, flower intake saved as yes, removed questions gone from the columns). The 17 match stats checks still pass.
+Browser pane, pretend network and passcode: no end park question, no old double flywheel or other launcher ticks, launcher dropdown shows the three types, Describe the launcher appears only for Other, flower intake is one tick (kept in the draft when tapped), a save sends launcher Other with its description and config version pit-2, and the record is confirmed. Type check and build pass.
+Not tested: the real Sheet with the new script, a real phone.

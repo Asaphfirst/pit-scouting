@@ -25,3 +25,10 @@ Only what the match app already uses: React, TypeScript, Vite, vite-plugin-pwa. 
 
 ## D8. Save button is never greyed out (Asaph's report, 2026-12-03)
 A greyed button with no reason looks like a broken app. The button always works. If team, name or drivetrain is missing it says exactly what is needed.
+
+## D9. Students' form changes, piece A (Asaph, 2026-12-03)
+- Launcher is a dropdown (Single flywheel, Double flywheel, Other). "Describe the launcher" only appears for Other. Hooded and Adjustable hood stay as questions under it. The old Double flywheel and Other launcher ticks are gone, because the dropdown says the same thing.
+- Intake from the FLOWER is one yes or no question. The four side ticks are gone.
+- "Can park at the end" is removed.
+- Awards: Asaph first asked for a question about this season's awards, then said to leave awards out completely. Not built.
+- The Pit Scouting columns changed (config version pit-2). Asaph emptied the tab before real scouting, so the script writes new headings on the next save. The script must be deployed before the new app is used, or rows would land in the wrong columns.

@@ -4,10 +4,11 @@ export const SCRIPT_URL =
 
 export const EVENT = 'FTC National';
 export const APP_VERSION = '1.0.0';
-export const CONFIG_VERSION = 'pit-1';
+export const CONFIG_VERSION = 'pit-2';
 export const MAX_PHOTOS = 3;
 
 export const DRIVETRAINS = ['Mecanum', 'Tank', 'Swerve', 'Other'] as const;
+export const LAUNCHERS = ['Single flywheel', 'Double flywheel', 'Other'] as const;
 
 export interface Values {
   teamNumber: string;
@@ -16,22 +17,17 @@ export interface Values {
   driveMotors: number;
   driveRatio: string;
   launcher: string;
+  launcherOther: string;
   shooterMotors: number;
   hooded: boolean;
   adjustableHood: boolean;
-  doubleFlywheel: boolean;
-  otherLauncher: boolean;
   holds: number;
   shootWhileMoving: boolean;
-  intakeLeft: boolean;
-  intakeTop: boolean;
-  intakeBottom: boolean;
-  intakeRight: boolean;
+  intakeFlower: boolean;
   autoLeave: boolean;
   autoPark: boolean;
   autoLaunches: number;
   teleLaunches: number;
-  endPark: boolean;
   playsDefence: boolean;
   overPossess: boolean;
   autoAim: boolean;
@@ -45,22 +41,17 @@ export const EMPTY: Values = {
   driveMotors: 0,
   driveRatio: '',
   launcher: '',
+  launcherOther: '',
   shooterMotors: 0,
   hooded: false,
   adjustableHood: false,
-  doubleFlywheel: false,
-  otherLauncher: false,
   holds: 0,
   shootWhileMoving: false,
-  intakeLeft: false,
-  intakeTop: false,
-  intakeBottom: false,
-  intakeRight: false,
+  intakeFlower: false,
   autoLeave: false,
   autoPark: false,
   autoLaunches: 0,
   teleLaunches: 0,
-  endPark: false,
   playsDefence: false,
   overPossess: false,
   autoAim: false,
@@ -76,16 +67,10 @@ export type NumberKey =
 export type TickKey =
   | 'hooded'
   | 'adjustableHood'
-  | 'doubleFlywheel'
-  | 'otherLauncher'
   | 'shootWhileMoving'
-  | 'intakeLeft'
-  | 'intakeTop'
-  | 'intakeBottom'
-  | 'intakeRight'
+  | 'intakeFlower'
   | 'autoLeave'
   | 'autoPark'
-  | 'endPark'
   | 'playsDefence'
   | 'overPossess'
   | 'autoAim';

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   COUNTER_MAX,
   DRIVETRAINS,
+  LAUNCHERS,
   EMPTY,
   MAX_PHOTOS,
   problems,
@@ -188,10 +189,14 @@ export default function App() {
   const needPasscode = useStore((s) => s.needPasscode);
   const sending = useStore((s) => s.sending);
 
-  const [values, setValues] = useState<Values>(() => ({
-    ...EMPTY,
-    ...(loadDraft() ?? {}),
-  }));
+  const [values, setValues] = useState<Values>(() => {
+    const draft = { ...EMPTY, ...(loadDraft() ?? {}) };
+    // A draft from the older form may hold free text. Only the listed types are valid now.
+    if (!(LAUNCHERS as readonly string[]).includes(draft.launcher)) {
+      draft.launcher = "";
+    }
+    return draft;
+  });
   const [photos, setPhotos] = useState<DraftPhoto[]>([]);
   const [online, setOnline] = useState(() => navigator.onLine);
   const [lastCommit, setLastCommit] = useState<{
@@ -484,29 +489,40 @@ export default function App() {
 
       <Card title="Launcher">
         <label className="field">
-          <span className="label">Describe the launcher</span>
-          <input
-            type="text"
-            maxLength={100}
+          <span className="label">Type of launcher</span>
+          <select
             value={values.launcher}
             onChange={(e) => set("launcher", e.target.value)}
-          />
+          >
+            <option value="">Choose a launcher type</option>
+            {LAUNCHERS.map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
+          </select>
         </label>
+        {values.launcher === "Other" && (
+          <label className="field">
+            <span className="label">Describe the launcher</span>
+            <input
+              type="text"
+              maxLength={100}
+              value={values.launcherOther}
+              onChange={(e) => set("launcherOther", e.target.value)}
+            />
+          </label>
+        )}
         <Counter label="Motors on the shooter" {...num("shooterMotors")} />
         <Tick label="Hooded shooter" {...tick("hooded")} />
         <Tick label="Adjustable hood" {...tick("adjustableHood")} />
-        <Tick label="Double flywheel shooter" {...tick("doubleFlywheel")} />
-        <Tick label="Other launcher type" {...tick("otherLauncher")} />
         <Counter label="Elements it can hold" {...num("holds")} />
         <Tick label="Shoots while moving" {...tick("shootWhileMoving")} />
         <Tick label="Automatic aiming or vision" {...tick("autoAim")} />
       </Card>
 
-      <Card title="Intake from FLOWER">
-        <Tick label="Left" {...tick("intakeLeft")} />
-        <Tick label="Top" {...tick("intakeTop")} />
-        <Tick label="Bottom" {...tick("intakeBottom")} />
-        <Tick label="Right" {...tick("intakeRight")} />
+      <Card title="Intake">
+        <Tick label="Can intake from the FLOWER" {...tick("intakeFlower")} />
       </Card>
 
       <Card title="Auto">
@@ -523,7 +539,6 @@ export default function App() {
           label="Launches per match it expects"
           {...num("teleLaunches")}
         />
-        <Tick label="Can park at the end" {...tick("endPark")} />
         <Tick label="Can play defence" {...tick("playsDefence")} />
         <Tick
           label="Can over-possess"
