@@ -62,6 +62,7 @@ async function post(body: object, timeoutMs: number): Promise<Outcome> {
     if (reason === 'wrong passcode') return { kind: 'wrongPasscode' };
     if (
       reason.startsWith('no pit passcode') ||
+      reason.startsWith('script error') ||
       reason.startsWith('the Pit Scouting tab') ||
       reason.startsWith('the record is not in the sheet')
     ) {
