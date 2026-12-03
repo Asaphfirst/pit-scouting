@@ -22,3 +22,6 @@ Same rule as the match app (D49 there): clear when the Sheet confirms the record
 
 ## D7. Libraries
 Only what the match app already uses: React, TypeScript, Vite, vite-plugin-pwa. No UI library, no photo library, no database library. Everything else is built into the browser.
+
+## D8. Save button is never greyed out (Asaph's report, 2026-12-03)
+A greyed button with no reason looks like a broken app. The button always works. If team, name or drivetrain is missing it says exactly what is needed.

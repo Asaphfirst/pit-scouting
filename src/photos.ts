@@ -20,19 +20,34 @@ async function run<T>(
   mode: IDBTransactionMode,
   work: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
-  const db = await open();
-  return new Promise<T>((resolve, reject) => {
-    const tx = db.transaction(STORE, mode);
-    const req = work(tx.objectStore(STORE));
-    tx.oncomplete = () => {
-      db.close();
-      resolve(req.result);
-    };
-    tx.onerror = () => {
-      db.close();
-      reject(tx.error);
-    };
-  });
+  // Some iPhones leave the browser storage hanging. Give up after 10 seconds
+  // with a message, so the screen never just sits there.
+  const limit = new Promise<never>((_, reject) =>
+    setTimeout(
+      () => reject(new Error("the phone took too long to store the photo")),
+      10_000,
+    ),
+  );
+  const job = (async () => {
+    const db = await open();
+    return new Promise<T>((resolve, reject) => {
+      const tx = db.transaction(STORE, mode);
+      const req = work(tx.objectStore(STORE));
+      tx.oncomplete = () => {
+        db.close();
+        resolve(req.result);
+      };
+      tx.onerror = () => {
+        db.close();
+        reject(tx.error ?? new Error("storage error"));
+      };
+      tx.onabort = () => {
+        db.close();
+        reject(tx.error ?? new Error("storage was stopped"));
+      };
+    });
+  })();
+  return Promise.race([job, limit]);
 }
 
 export const putPhoto = (key: string, blob: Blob) =>

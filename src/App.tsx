@@ -290,6 +290,12 @@ export default function App() {
   }, [committed?.status, snapshot, lastCommit]);
 
   const missing = problems(values);
+
+  // Once what was missing is filled in, the "cannot save yet" message goes away.
+  useEffect(() => {
+    if (missing.length === 0 && error.startsWith("Cannot save yet"))
+      setError("");
+  }, [missing.length, error]);
   const teamName = teams.find(
     (t) => String(t.number) === values.teamNumber,
   )?.name;
@@ -333,7 +339,13 @@ export default function App() {
   }
 
   async function save() {
-    if (missing.length > 0 || busy) return;
+    if (busy) return;
+    if (missing.length > 0) {
+      // Tell the scout what is missing, near the button, instead of doing nothing.
+      setNotice("");
+      setError(`Cannot save yet. Still needed: ${missing.join(", ")}.`);
+      return;
+    }
     setBusy(true);
     setError("");
     setNotice("");
@@ -598,10 +610,14 @@ export default function App() {
         <button
           type="button"
           className="primary"
-          disabled={missing.length > 0 || busy || !!lastCommit}
+          disabled={busy || !!lastCommit}
           onClick={() => void save()}
         >
-          {busy ? "Saving..." : lastCommit ? "Sending..." : "Save and send"}
+          {busy
+            ? "Saving..."
+            : lastCommit
+              ? "Waiting for the Sheet..."
+              : "Save and send"}
         </button>
       </section>
 
