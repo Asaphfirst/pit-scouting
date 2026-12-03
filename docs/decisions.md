@@ -1,0 +1,24 @@
+# Decisions
+
+## D1. A separate app (Asaph, 2026-12-03)
+Pit scouting is its own repository and web address, so a change to it can never break match scouting. It writes to the Pit Scouting tab of the same Sheet through the same Apps Script, using new actions.
+
+## D2. Fields (Asaph, 2026-12-03)
+Asaph approved the suggested list and added: shoots while moving, drive motors, drivetrain ratio, shooter motors, hooded shooter, adjustable hood, double flywheel, other launcher type, and can it over-possess. The list is in `src/config.ts` and in the Sheet script (`PIT_FIELDS`). They must stay in the same order.
+- Can over-possess: Asaph wrote "can it overposes". I read it as "can the robot hold more elements than the limit". The screen says so under the question. To be confirmed with Asaph.
+- Required to save: team, scouter name, drivetrain. Everything else defaults to 0 or No.
+
+## D3. Repeat records: keep both (Asaph)
+A team scouted again adds a new row marked Current. The older row stays, marked Replaced. The same record sent twice (a retry) adds nothing.
+
+## D4. Passcode (Asaph)
+A separate pit passcode, held in the Sheet's Script properties as PIT_PASSCODE and typed on each phone. It never appears in this repository. It cannot read or send match data. Risk: a short passcode on a public address could be guessed, which would allow junk rows and junk photos. Limits in the script: 3 photos per record, about 670 KB each, JPEG only, every field checked. The passcode can be changed in Script properties with no code change.
+
+## D5. Photos (Asaph chose option A)
+The phone shrinks each photo (longest side 1280 pixels, JPEG) and keeps it in IndexedDB until the Sheet confirms it. The Sheet script saves it in a private Drive folder "Pit photos" (never shared by the script) and puts the link in the Photos cell. Photos are sent after the record, one per request. File names are team number, first 8 characters of the record ID and photo number, so a retry never makes a second file.
+
+## D6. Clearing the form (Asaph)
+Same rule as the match app (D49 there): clear when the Sheet confirms the record, only if the form is unchanged since Save. With no internet the form stays filled and shows NOT SENT YET, with a Clear anyway button. Photos still sending do not hold the form.
+
+## D7. Libraries
+Only what the match app already uses: React, TypeScript, Vite, vite-plugin-pwa. No UI library, no photo library, no database library. Everything else is built into the browser.

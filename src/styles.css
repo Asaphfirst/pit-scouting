@@ -1,0 +1,293 @@
+:root {
+  --navy: #002f67;
+  --ink: #1a2433;
+  --muted: #5b6676;
+  --line: #d8dee8;
+  --bg: #f3f5f9;
+  --good: #166534;
+  --good-bg: #dcfce7;
+  --wait: #7a4a00;
+  --wait-bg: #fde68a;
+  --bad: #991b1b;
+  --bad-bg: #fee2e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0 12px 48px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -12px 12px;
+  padding: 10px 14px 8px;
+  background: var(--navy);
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.net {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+}
+
+.net.off {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.card {
+  margin: 0 0 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card h2 {
+  margin: 0;
+  padding: 8px 12px;
+  background: #475569;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+
+.label small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+small {
+  color: var(--muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input[type='text'],
+input[type='number'],
+input[type='password'],
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #aab4c3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid #aab4c3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter button {
+  width: 56px;
+  font-size: 1.5rem;
+  padding: 0;
+}
+
+.counter output {
+  min-width: 3ch;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.tick {
+  min-width: 84px;
+}
+
+.tick.on,
+.choices button.on {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+figure {
+  margin: 0;
+  width: calc(50% - 4px);
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+figure button {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 4px;
+}
+
+.secondary {
+  background: #eef2f7;
+}
+
+.primary {
+  width: 100%;
+  min-height: 56px;
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.save {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.banner {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.banner button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.banner.good,
+li.good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+.banner.wait,
+li.wait {
+  background: var(--wait-bg);
+  color: var(--wait);
+}
+
+.banner.bad,
+li.bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.team-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.passcode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px;
+  background: #ede9fe;
+  border-radius: 12px;
+}
+
+.passcode p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.records li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
