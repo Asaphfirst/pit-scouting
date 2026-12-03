@@ -368,8 +368,8 @@ export default function App() {
       }
       setLastCommit({ recordId, snapshot });
       void runQueue();
-    } catch {
-      setError("NOT SAVED on this phone. Try again.");
+    } catch (e) {
+      setError(`NOT SAVED on this phone. Try again. (${(e as Error).message})`);
     } finally {
       setBusy(false);
     }
