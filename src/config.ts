@@ -4,7 +4,7 @@ export const SCRIPT_URL =
 
 export const EVENT = 'FTC National';
 export const APP_VERSION = '1.0.0';
-export const CONFIG_VERSION = 'pit-2';
+export const CONFIG_VERSION = 'pit-3';
 export const MAX_PHOTOS = 3;
 
 export const DRIVETRAINS = ['Mecanum', 'Tank', 'Swerve', 'Other'] as const;
@@ -14,6 +14,7 @@ export interface Values {
   teamNumber: string;
   scouter: string;
   drivetrain: string;
+  drivetrainOther: string;
   driveMotors: number;
   driveRatio: string;
   launcher: string;
@@ -38,6 +39,7 @@ export const EMPTY: Values = {
   teamNumber: '',
   scouter: '',
   drivetrain: '',
+  drivetrainOther: '',
   driveMotors: 0,
   driveRatio: '',
   launcher: '',

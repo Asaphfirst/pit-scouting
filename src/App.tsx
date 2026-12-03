@@ -465,19 +465,31 @@ export default function App() {
       </Card>
 
       <Card title="Drivetrain">
-        <div className="choices" role="group" aria-label="Drivetrain">
-          {DRIVETRAINS.map((d) => (
-            <button
-              key={d}
-              type="button"
-              className={values.drivetrain === d ? "on" : ""}
-              aria-pressed={values.drivetrain === d}
-              onClick={() => set("drivetrain", d)}
-            >
-              {d}
-            </button>
-          ))}
-        </div>
+        <label className="field">
+          <span className="label">Type of drivetrain</span>
+          <select
+            value={values.drivetrain}
+            onChange={(e) => set("drivetrain", e.target.value)}
+          >
+            <option value="">Choose a drivetrain</option>
+            {DRIVETRAINS.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+        </label>
+        {values.drivetrain === "Other" && (
+          <label className="field">
+            <span className="label">Describe the drivetrain</span>
+            <input
+              type="text"
+              maxLength={100}
+              value={values.drivetrainOther}
+              onChange={(e) => set("drivetrainOther", e.target.value)}
+            />
+          </label>
+        )}
         <Counter label="Motors driving it" {...num("driveMotors")} />
         <label className="field">
           <span className="label">Drivetrain ratio</span>

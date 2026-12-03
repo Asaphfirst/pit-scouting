@@ -83,6 +83,7 @@ function toPayload(r: SavedRecord) {
     teamNumber: r.teamNumber,
     scouter: v.scouter.trim(),
     driveRatio: v.driveRatio.trim(),
+    drivetrainOther: v.drivetrain === 'Other' ? v.drivetrainOther.trim() : '',
     launcher: v.launcher,
     launcherOther: v.launcher === 'Other' ? v.launcherOther.trim() : '',
     comment: v.comment.trim().replace(/[\r\n\t]+/g, ' '),

@@ -35,3 +35,6 @@ A greyed button with no reason looks like a broken app. The button always works.
 
 ## D10. Scouted teams shown in green, piece B (Asaph's students, 2026-12-03)
 A phone dropdown cannot colour its rows, so the team chooser is the app's own list: tap to open, search by number or name, scouted teams in green with the word Scouted. "Scouted" means the Pit Scouting tab has a Current row for that team (from any phone, refreshed when the app opens, comes to the front and every minute) or this phone has saved a record for it. The Sheet script sends only team numbers for this. A team that is green can still be scouted again (D3).
+
+## D11. Drivetrain is a dropdown with an Other box (Asaph, 2026-12-03)
+Same pattern as the launcher: a dropdown (Mecanum, Tank, Swerve, Other) and a "Describe the drivetrain" box that only appears for Other. A new column, Other Drivetrain Description, sits after Drivetrain, so the Pit Scouting tab must be empty before the first save with this version (config version pit-3).

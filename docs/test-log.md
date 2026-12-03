@@ -41,3 +41,8 @@ Not tested: the real Sheet with the new script, a real phone.
 Sheet script, node with a pretend Sheet: 32 checks pass (new: the team list reply includes the scouted team numbers, Current rows only and no repeats, and the match passcode is refused). 17 match stats checks still pass.
 Browser pane, pretend team list and scouted list, no network used: the team button opens a full screen list, scouted teams are green with a Scouted label, search by name works, picking a team closes the list and fills the team, and a note says how many are scouted (2 of 4). Type check and build pass.
 Not tested: the real Sheet and a real phone, several scouts saving at once and the list refreshing on another phone.
+
+## Drivetrain dropdown (2026-12-03)
+Sheet script, node with a pretend Sheet: 34 checks pass (new: Other drivetrain description saved, unlisted drivetrain still refused). 17 match stats checks still pass.
+Browser pane, pretend network: the four buttons are gone, the dropdown lists the four types, Describe the drivetrain appears only for Other, a save sends drivetrain Other with its description and config version pit-3, and the record is confirmed. Type check and build pass.
+Not tested: the real Sheet and a real phone.
