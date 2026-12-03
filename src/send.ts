@@ -207,8 +207,9 @@ export async function runQueue(): Promise<void> {
             wrongPasscode();
             return;
           } else {
+            // This photo cannot go yet. Do not hold up the other records behind it.
             updateRecord(current.recordId, { message: outcome.message });
-            return;
+            break;
           }
         }
       }
