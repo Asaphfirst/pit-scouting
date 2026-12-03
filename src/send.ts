@@ -239,7 +239,10 @@ export async function fetchTeams(): Promise<void> {
       redirect: 'follow',
     });
     if (!response.ok) return;
-    const reply = (await response.json()) as Reply & { teams?: Team[] };
+    const reply = (await response.json()) as Reply & {
+      teams?: Team[];
+      scouted?: number[];
+    };
     if (reply.status === 'error' && reply.reason === 'wrong passcode') {
       wrongPasscode();
       return;
@@ -249,6 +252,11 @@ export async function fetchTeams(): Promise<void> {
         .filter(t => Number.isInteger(t.number) && typeof t.name === 'string')
         .map(t => ({ number: t.number, name: t.name }));
       if (teams.length > 0) setState({ teams });
+      if (Array.isArray(reply.scouted)) {
+        setState({
+          scouted: reply.scouted.filter(n => Number.isInteger(n)),
+        });
+      }
     }
   } catch {
     // No internet: keep the last list.
@@ -270,7 +278,12 @@ export function startSender() {
     void fetchTeams();
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') void runQueue();
+    if (document.visibilityState === 'visible') {
+      void runQueue();
+      void fetchTeams();
+    }
   });
   window.setInterval(() => void runQueue(), RETRY_EVERY_MS);
+  // Keeps the green scouted teams fresh when other scouts save records.
+  window.setInterval(() => void fetchTeams(), 60_000);
 }

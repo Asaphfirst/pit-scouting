@@ -113,6 +113,7 @@ small {
 input[type='text'],
 input[type='number'],
 input[type='password'],
+input[type='search'],
 select,
 textarea {
   width: 100%;
@@ -290,4 +291,86 @@ li.bad {
   padding: 8px 10px;
   border-radius: 8px;
   font-size: 0.95rem;
+}
+
+/* Team chooser */
+.team-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #aab4c3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.team-button.done,
+.picker li button.done {
+  background: var(--good-bg);
+  border-color: #86efac;
+  color: var(--good);
+}
+
+.picker {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+}
+
+.picker-top {
+  display: flex;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.picker-top input {
+  flex: 1;
+}
+
+.picker-top button {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid #aab4c3;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.picker ul {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+.picker li {
+  margin-bottom: 6px;
+}
+
+.picker li button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.picker li.none {
+  padding: 12px;
+  color: var(--muted);
 }

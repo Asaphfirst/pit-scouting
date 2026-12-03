@@ -7,6 +7,7 @@ import {
   MAX_PHOTOS,
   problems,
 } from "./config";
+import { TeamPicker } from "./TeamPicker";
 import type { NumberKey, TickKey, Values } from "./config";
 import {
   deletePhoto,
@@ -186,6 +187,7 @@ function recordStatus(r: SavedRecord): { text: string; tone: string } {
 export default function App() {
   const records = useStore((s) => s.records);
   const teams = useStore((s) => s.teams);
+  const scoutedFromSheet = useStore((s) => s.scouted);
   const needPasscode = useStore((s) => s.needPasscode);
   const sending = useStore((s) => s.sending);
 
@@ -295,6 +297,13 @@ export default function App() {
   }, [committed?.status, snapshot, lastCommit]);
 
   const missing = problems(values);
+
+  // Green in the team list: scouted on any phone (from the Sheet) or saved on this one.
+  const scoutedSet = useMemo(() => {
+    const set = new Set<number>(scoutedFromSheet);
+    for (const r of records) if (r.status !== "rejected") set.add(r.teamNumber);
+    return set;
+  }, [scoutedFromSheet, records]);
 
   // Once what was missing is filled in, the "cannot save yet" message goes away.
   useEffect(() => {
@@ -414,20 +423,15 @@ export default function App() {
       )}
 
       <Card title="Team">
-        <label className="field">
+        <div className="field">
           <span className="label">Team</span>
           {teams.length > 0 ? (
-            <select
+            <TeamPicker
+              teams={teams}
+              scouted={scoutedSet}
               value={values.teamNumber}
-              onChange={(e) => set("teamNumber", e.target.value)}
-            >
-              <option value="">Choose a team</option>
-              {teams.map((t) => (
-                <option key={t.number} value={String(t.number)}>
-                  {t.number} {t.name}
-                </option>
-              ))}
-            </select>
+              onChange={(n) => set("teamNumber", n)}
+            />
           ) : (
             <input
               type="number"
@@ -437,7 +441,7 @@ export default function App() {
               onChange={(e) => set("teamNumber", e.target.value)}
             />
           )}
-        </label>
+        </div>
         {teams.length === 0 && (
           <small>The team list has not loaded yet, so type the number.</small>
         )}

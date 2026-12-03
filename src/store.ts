@@ -30,6 +30,8 @@ export interface SavedRecord {
 interface State {
   records: SavedRecord[];
   teams: Team[];
+  /** Team numbers the Sheet says already have a current pit record, from any phone. */
+  scouted: number[];
   needPasscode: boolean;
   passcodeMessage: string;
   sending: boolean;
@@ -37,6 +39,7 @@ interface State {
 
 const RECORDS_KEY = 'pit.records';
 const TEAMS_KEY = 'pit.teams';
+const SCOUTED_KEY = 'pit.scouted';
 const PASSCODE_KEY = 'pit.passcode';
 const DRAFT_KEY = 'pit.draft';
 
@@ -61,6 +64,7 @@ function write(key: string, value: unknown): boolean {
 let state: State = {
   records: read<SavedRecord[]>(RECORDS_KEY, []),
   teams: read<Team[]>(TEAMS_KEY, []),
+  scouted: read<number[]>(SCOUTED_KEY, []),
   needPasscode: false,
   passcodeMessage: '',
   sending: false,
@@ -76,6 +80,7 @@ export function setState(patch: Partial<State>) {
   state = { ...state, ...patch };
   if (patch.records) write(RECORDS_KEY, state.records);
   if (patch.teams) write(TEAMS_KEY, state.teams);
+  if (patch.scouted) write(SCOUTED_KEY, state.scouted);
   listeners.forEach(l => l());
 }
 

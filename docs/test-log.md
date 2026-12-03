@@ -36,3 +36,8 @@ Not yet tested: airplane mode with the installed Home Screen app, several scouts
 Sheet script, node with a pretend Sheet: 30 checks pass (new: launcher type refused if not listed, no launcher chosen allowed, Other description saved, flower intake saved as yes, removed questions gone from the columns). The 17 match stats checks still pass.
 Browser pane, pretend network and passcode: no end park question, no old double flywheel or other launcher ticks, launcher dropdown shows the three types, Describe the launcher appears only for Other, flower intake is one tick (kept in the draft when tapped), a save sends launcher Other with its description and config version pit-2, and the record is confirmed. Type check and build pass.
 Not tested: the real Sheet with the new script, a real phone.
+
+## Green scouted teams, piece B (2026-12-03)
+Sheet script, node with a pretend Sheet: 32 checks pass (new: the team list reply includes the scouted team numbers, Current rows only and no repeats, and the match passcode is refused). 17 match stats checks still pass.
+Browser pane, pretend team list and scouted list, no network used: the team button opens a full screen list, scouted teams are green with a Scouted label, search by name works, picking a team closes the list and fills the team, and a note says how many are scouted (2 of 4). Type check and build pass.
+Not tested: the real Sheet and a real phone, several scouts saving at once and the list refreshing on another phone.

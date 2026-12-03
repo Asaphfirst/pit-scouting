@@ -32,3 +32,6 @@ A greyed button with no reason looks like a broken app. The button always works.
 - "Can park at the end" is removed.
 - Awards: Asaph first asked for a question about this season's awards, then said to leave awards out completely. Not built.
 - The Pit Scouting columns changed (config version pit-2). Asaph emptied the tab before real scouting, so the script writes new headings on the next save. The script must be deployed before the new app is used, or rows would land in the wrong columns.
+
+## D10. Scouted teams shown in green, piece B (Asaph's students, 2026-12-03)
+A phone dropdown cannot colour its rows, so the team chooser is the app's own list: tap to open, search by number or name, scouted teams in green with the word Scouted. "Scouted" means the Pit Scouting tab has a Current row for that team (from any phone, refreshed when the app opens, comes to the front and every minute) or this phone has saved a record for it. The Sheet script sends only team numbers for this. A team that is green can still be scouted again (D3).
