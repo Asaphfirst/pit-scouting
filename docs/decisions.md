@@ -38,3 +38,6 @@ A phone dropdown cannot colour its rows, so the team chooser is the app's own li
 
 ## D11. Drivetrain is a dropdown with an Other box (Asaph, 2026-12-03)
 Same pattern as the launcher: a dropdown (Mecanum, Tank, Swerve, Other) and a "Describe the drivetrain" box that only appears for Other. A new column, Other Drivetrain Description, sits after Drivetrain, so the Pit Scouting tab must be empty before the first save with this version (config version pit-3).
+
+## D12. Possession section (Asaph, 2026-12-03)
+"Elements it can hold" and "Can over-possess" now sit together in their own Possession section, so a scout can compare the two. Only the screen changed. The Sheet columns and the script are the same, so no script paste is needed. The Teleop section is now just called Teleop, because it no longer has an end game question.

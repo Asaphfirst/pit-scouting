@@ -532,13 +532,21 @@ export default function App() {
         <Counter label="Motors on the shooter" {...num("shooterMotors")} />
         <Tick label="Hooded shooter" {...tick("hooded")} />
         <Tick label="Adjustable hood" {...tick("adjustableHood")} />
-        <Counter label="Elements it can hold" {...num("holds")} />
         <Tick label="Shoots while moving" {...tick("shootWhileMoving")} />
         <Tick label="Automatic aiming or vision" {...tick("autoAim")} />
       </Card>
 
       <Card title="Intake">
         <Tick label="Can intake from the FLOWER" {...tick("intakeFlower")} />
+      </Card>
+
+      <Card title="Possession">
+        <Counter label="Elements it can hold" {...num("holds")} />
+        <Tick
+          label="Can over-possess"
+          hint="Can it hold more elements than the limit?"
+          {...tick("overPossess")}
+        />
       </Card>
 
       <Card title="Auto">
@@ -550,17 +558,12 @@ export default function App() {
         />
       </Card>
 
-      <Card title="Teleop and end game">
+      <Card title="Teleop">
         <Counter
           label="Launches per match it expects"
           {...num("teleLaunches")}
         />
         <Tick label="Can play defence" {...tick("playsDefence")} />
-        <Tick
-          label="Can over-possess"
-          hint="Can it hold more elements than the limit?"
-          {...tick("overPossess")}
-        />
       </Card>
 
       <Card title="Comment">

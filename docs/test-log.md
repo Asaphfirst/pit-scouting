@@ -46,3 +46,7 @@ Not tested: the real Sheet and a real phone, several scouts saving at once and t
 Sheet script, node with a pretend Sheet: 34 checks pass (new: Other drivetrain description saved, unlisted drivetrain still refused). 17 match stats checks still pass.
 Browser pane, pretend network: the four buttons are gone, the dropdown lists the four types, Describe the drivetrain appears only for Other, a save sends drivetrain Other with its description and config version pit-3, and the record is confirmed. Type check and build pass.
 Not tested: the real Sheet and a real phone.
+
+## Possession section (2026-12-03)
+Browser pane: the Launcher section no longer has Elements it can hold, the new Possession section has Elements it can hold and Can over-possess with its hint, and Teleop no longer has the over-possess tick. Type check and build pass. No Sheet change.
+Not tested: a real phone.
