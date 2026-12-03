@@ -27,3 +27,7 @@ Not tested: the same picture on the iPhone.
 Asaph pressed Save and send on an iPhone and "nothing happened". The screenshot afterwards showed the record as "Sent to the Sheet", so the save worked once the required fields were filled. The most likely cause is that the button was greyed out while team, name or drivetrain was missing, with no message. The button is now always tappable. With something missing it shows a red message, "Cannot save yet. Still needed: ...", and the message goes away once the fields are filled. The button also says "Saving..." or "Waiting for the Sheet..." while it works. Phone storage that hangs now gives up after 10 seconds with a message.
 Tested in the browser pane with a pretend network and passcode: tap with an empty form lists all three missing items, tap with only the drivetrain missing lists just that, the message clears when it is chosen, and a complete form saves, sends and clears (name kept, photos still sending noted).
 Not tested: the same on the iPhone.
+
+## Real phone and real Sheet (2026-12-03, Asaph)
+Photos first failed with "You do not have permission to call DriveApp.createFolder": the Sheet script had never been allowed to use Drive. After running authoriseDrive once and deploying a new version, Asaph confirmed on an iPhone that the pit app works: records and photos reach the Sheet and Drive. A photo that cannot send no longer blocks the records behind it.
+Not yet tested: airplane mode with the installed Home Screen app, several scouts at once.
