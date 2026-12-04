@@ -60,6 +60,7 @@ export const deletePhoto = (key: string) =>
 export const draftKey = (slot: number) => `draft:${slot}`;
 export const pathKey = (recordId: string, index: number) =>
   `path:${recordId}:${index}`;
+export const tilesKey = (recordId: string) => `tiles:${recordId}`;
 export const recordKey = (recordId: string, slot: number) =>
   `rec:${recordId}:${slot}`;
 

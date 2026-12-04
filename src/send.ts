@@ -1,5 +1,5 @@
 import { APP_VERSION, CONFIG_VERSION, EVENT, SCRIPT_URL } from "./config";
-import { getPhoto, pathKey, recordKey, toBase64 } from "./photos";
+import { getPhoto, pathKey, recordKey, tilesKey, toBase64 } from "./photos";
 import {
   clearPasscode,
   getPasscode,
@@ -105,7 +105,7 @@ function wrongPasscode() {
   });
 }
 
-type PictureKind = "photos" | "paths";
+type PictureKind = "photos" | "paths" | "tiles";
 
 /**
  * Sends the pictures of one confirmed record, one at a time: its photos, or its auto path
@@ -118,7 +118,7 @@ async function sendPictures(
 ): Promise<"done" | "blocked" | "passcode"> {
   const find = () => getState().records.find((r) => r.recordId === recordId);
   const count = find()?.[kind]?.length ?? 0;
-  const word = kind === "photos" ? "Photo" : "Path";
+  const word = kind === "photos" ? "Photo" : kind === "paths" ? "Path" : "Tiles";
   for (let i = 0; i < count; i++) {
     const current = find();
     if (!current || current[kind]?.[i] !== "pending") continue;
@@ -135,7 +135,9 @@ async function sendPictures(
     const blob = await getPhoto(
       kind === "photos"
         ? recordKey(current.recordId, i + 1)
-        : pathKey(current.recordId, i + 1),
+        : kind === "paths"
+          ? pathKey(current.recordId, i + 1)
+          : tilesKey(current.recordId),
     );
     if (!blob) {
       mark("failed", `${word} ${i + 1} is missing on this phone`);
@@ -152,7 +154,16 @@ async function sendPictures(
               data,
             },
           }
-        : {
+        : kind === "tiles"
+          ? {
+              pitTiles: {
+                recordId: current.recordId,
+                teamNumber: current.teamNumber,
+                tiles: current.tilesText ?? "",
+                data,
+              },
+            }
+          : {
             pitPath: {
               recordId: current.recordId,
               index: i + 1,
@@ -186,7 +197,8 @@ export async function runQueue(): Promise<void> {
       (r) =>
         r.status === "waiting" ||
         r.photos.includes("pending") ||
-        (r.paths ?? []).includes("pending"),
+        (r.paths ?? []).includes("pending") ||
+        (r.tiles ?? []).includes("pending"),
     );
   if (!work()) return;
   running = true;
@@ -247,7 +259,7 @@ export async function runQueue(): Promise<void> {
 
       if (record.status === "confirmed") {
         let blocked = false;
-        for (const kind of ["photos", "paths"] as const) {
+        for (const kind of ["photos", "paths", "tiles"] as const) {
           const result = await sendPictures(first.recordId, kind);
           if (result === "passcode") {
             wrongPasscode();

@@ -537,3 +537,18 @@ li.bad {
   dominant-baseline: middle;
   fill: #1a1a1a;
 }
+
+.tilemap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.95rem;
+}

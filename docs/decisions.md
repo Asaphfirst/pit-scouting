@@ -49,3 +49,11 @@ A scout can draw up to 5 auto paths per team on the field picture (the same diag
 - In the Sheet: a new last column, Auto Paths, with one line per path ("Path 1: label" and the Drive link). It is after Source, so no existing column moves and the tab does not need emptying. The script fills in the heading only if that cell is empty.
 - Not stored: the coordinates of the lines. Pictures are enough for the coach for now. Coordinates could be added later as another column on the end.
 - Drag updates always build on the newest drawing. An early version lost lines when a finger moved quickly, because each move built on an older copy.
+
+## D14. Shooting positions: tap the tiles the team shoots from (Asaph, 2026-12-04)
+A new card, Shooting positions, under the Launcher questions. It shows the field with its 6 by 6 foam tiles. The pit scout taps each tile the team shoots from and it turns yellow. Tap again to clear. Asaph first asked for yellow dots and then changed it to highlighting tiles.
+- Tile names: columns A to F from the left, rows 1 to 6 from the top, as the field picture is drawn (TOP, LEFT, RIGHT, BOTTOM are on the picture). A tile is named column then row, for example C4. The names are printed on the tiles.
+- One map per team, no limit on how many tiles.
+- Kept on the phone while it is being filled in (pit.tiles), cleared with the form. When the record is saved, the chosen tiles become one small JPEG (about 70 KB, tiles in yellow with their names) sent after the record like the paths. The tile list is also sent as text, for example "B3,F6".
+- In the Sheet: a new last column, Shooting Tiles, holding "Tiles B3,F6: <Drive link>". It comes after Auto Paths so no column moves. The script fills in the heading only if that cell is empty.
+- Tap handling builds on the newest list, so two quick taps never lose one.

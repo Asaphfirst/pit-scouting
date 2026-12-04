@@ -8,6 +8,8 @@ import {
   problems,
 } from "./config";
 import { PathEditor } from "./PathEditor";
+import { TileMap } from "./TileMap";
+import { loadTiles, renderTilesImage, saveTiles } from "./tiles";
 import { loadPaths, renderPathImage, savePaths } from "./paths";
 import type { AutoPath } from "./paths";
 import { TeamPicker } from "./TeamPicker";
@@ -17,6 +19,7 @@ import {
   draftKey,
   getPhoto,
   pathKey,
+  tilesKey,
   putPhoto,
   recordKey,
   shrink,
@@ -160,7 +163,7 @@ function PasscodeBox() {
 
 function recordStatus(r: SavedRecord): { text: string; tone: string } {
   // Photos and auto path drawings are both pictures sent after the record.
-  const pictures = [...r.photos, ...(r.paths ?? [])];
+  const pictures = [...r.photos, ...(r.paths ?? []), ...(r.tiles ?? [])];
   const sent = pictures.filter((p) => p === "sent").length;
   const failed = pictures.filter((p) => p === "failed").length;
   if (r.status === "rejected") {
@@ -207,6 +210,7 @@ export default function App() {
   });
   const [photos, setPhotos] = useState<DraftPhoto[]>([]);
   const [paths, setPaths] = useState<AutoPath[]>(() => loadPaths());
+  const [tiles, setTiles] = useState<string[]>(() => loadTiles());
   const [online, setOnline] = useState(() => navigator.onLine);
   const [lastCommit, setLastCommit] = useState<{
     recordId: string;
@@ -250,6 +254,10 @@ export default function App() {
     savePaths(paths);
   }, [paths]);
 
+  useEffect(() => {
+    saveTiles(tiles);
+  }, [tiles]);
+
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
   };
@@ -264,8 +272,8 @@ export default function App() {
   });
 
   const snapshot = useMemo(
-    () => JSON.stringify([values, photos.map((p) => p.slot), paths]),
-    [values, photos, paths],
+    () => JSON.stringify([values, photos.map((p) => p.slot), paths, tiles]),
+    [values, photos, paths, tiles],
   );
   const committed = lastCommit
     ? records.find((r) => r.recordId === lastCommit.recordId)
@@ -278,6 +286,7 @@ export default function App() {
     }
     setPhotos([]);
     setPaths([]);
+    setTiles([]);
     // Only the scouter name stays.
     setValues({ ...EMPTY, scouter: values.scouter });
     setLastCommit(null);
@@ -294,7 +303,11 @@ export default function App() {
       committed?.status === "confirmed" &&
       snapshot === lastCommit.snapshot
     ) {
-      const waiting = [...committed.photos, ...(committed.paths ?? [])].filter(
+      const waiting = [
+        ...committed.photos,
+        ...(committed.paths ?? []),
+        ...(committed.tiles ?? []),
+      ].filter(
         (p) => p === "pending",
       ).length;
       clearForm(
@@ -390,6 +403,10 @@ export default function App() {
           await renderPathImage(paths[i]),
         );
       }
+      // The chosen shooting tiles become one picture, kept on the phone like a photo.
+      if (tiles.length > 0) {
+        await putPhoto(tilesKey(recordId), await renderTilesImage(tiles));
+      }
       const record: SavedRecord = {
         recordId,
         teamNumber: Number(values.teamNumber.trim()),
@@ -402,6 +419,8 @@ export default function App() {
         photos: photos.map(() => "pending" as const),
         paths: paths.map(() => "pending" as const),
         pathLabels: paths.map((p) => p.label.trim().slice(0, 60)),
+        tiles: tiles.length > 0 ? ["pending" as const] : [],
+        tilesText: tiles.join(","),
       };
       // Rename the stored pictures to 1, 2, 3 in the order shown.
       for (let i = 0; i < photos.length; i++) {
@@ -428,7 +447,8 @@ export default function App() {
     (r) =>
       r.status === "waiting" ||
       r.photos.includes("pending") ||
-      (r.paths ?? []).includes("pending"),
+      (r.paths ?? []).includes("pending") ||
+      (r.tiles ?? []).includes("pending"),
   ).length;
 
   return (
@@ -560,6 +580,10 @@ export default function App() {
         <Tick label="Adjustable hood" {...tick("adjustableHood")} />
         <Tick label="Shoots while moving" {...tick("shootWhileMoving")} />
         <Tick label="Automatic aiming or vision" {...tick("autoAim")} />
+      </Card>
+
+      <Card title="Shooting positions">
+        <TileMap tiles={tiles} onChange={setTiles} />
       </Card>
 
       <Card title="Intake">

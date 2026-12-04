@@ -29,6 +29,10 @@ export interface SavedRecord {
   paths?: PhotoState[];
   /** What the scout wrote for each path. */
   pathLabels?: string[];
+  /** The shooting tiles picture: one entry when the scout chose tiles, none otherwise. */
+  tiles?: PhotoState[];
+  /** The chosen tiles as text, for example "B3,C3". */
+  tilesText?: string;
 }
 
 interface State {
