@@ -66,3 +66,6 @@ The Shooting positions card now has two buttons: Shooting tiles (yellow) and Pre
 
 ## D16. Two label changes (Madeleine King, 2026-12-04)
 Auto: "Launches it says it can make" is now "Number of pollen scored". Teleop: "Launches per match it expects" is now "Tips per match expected". Only the words on the form changed. The Sheet column headings (Auto Launches Claimed, Teleop Launches Claimed) and the saved keys are unchanged, so no column moves and old rows still match.
+
+## D17. Launch counts are typeable and both say "Successful launches in a match" (Asaph, 2026-12-04)
+The Auto and Teleop launch counters now both read "Successful launches in a match". This replaces the wording Madeleine King asked for earlier (D16). Between the - and + buttons there is now a number box, so a scout can type the number (for example 12) instead of tapping. The box opens the number keyboard on a phone, selects the old number when tapped, and keeps the number between 0 and the same maximum as before. Other counters (motors, elements it can hold) are unchanged. The saved keys and Sheet columns are unchanged.

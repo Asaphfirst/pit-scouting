@@ -66,3 +66,6 @@ Not tested: a real finger on an iPhone (are the tiles easy to hit, are the names
 Sheet script, node with a pretend Sheet and Drive: 80 checks pass (6 new for preferred: saved in the cell, must be one of the tiles, bad names refused, coach view returns it, old cells without it still read).
 Browser pane, pretend network and passcode, nothing sent to the real Sheet: shoot A1, switch to Preferred, tap A1 gives "Preferred: A1"; tapping D4 in Preferred mode adds D4 to the tiles and moves the orange; tapping D4 again clears the orange only; removing the preferred tile in Shooting mode removes it and clears the preference. A save sent tiles "B3" and preferred "B3", and the picture pixel on B3 was orange while other tiles were not.
 Not tested: a real finger on an iPhone, the real Sheet and Drive.
+
+## Typeable launch counts (2026-12-04)
+Browser pane: both rows show the new label and a number box. Typing 12 into the Auto box saved autoLaunches 12 in the draft, and the + button on the Teleop row made teleLaunches 1. Type check and build pass. Not tested: the number keyboard on a real iPhone.

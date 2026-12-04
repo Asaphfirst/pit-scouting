@@ -73,11 +73,14 @@ function Counter({
   value,
   max,
   onChange,
+  typeable = false,
 }: {
   label: string;
   value: number;
   max: number;
   onChange: (n: number) => void;
+  /** Show the number as a box the scout can type in, as well as the buttons. */
+  typeable?: boolean;
 }) {
   return (
     <div className="row">
@@ -91,7 +94,28 @@ function Counter({
         >
           -
         </button>
-        <output aria-label={label}>{value}</output>
+        {typeable ? (
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            max={max}
+            className="count-box"
+            aria-label={label}
+            value={value}
+            onFocus={(e) => e.target.select()}
+            onChange={(e) => {
+              const n = Math.floor(Number(e.target.value));
+              onChange(
+                e.target.value === "" || Number.isNaN(n)
+                  ? 0
+                  : Math.min(max, Math.max(0, n)),
+              );
+            }}
+          />
+        ) : (
+          <output aria-label={label}>{value}</output>
+        )}
         <button
           type="button"
           aria-label={`More ${label}`}
@@ -621,7 +645,8 @@ export default function App() {
         <Tick label="Can leave the wall" {...tick("autoLeave")} />
         <Tick label="Can park" {...tick("autoPark")} />
         <Counter
-          label="Number of pollen scored"
+          label="Successful launches in a match"
+          typeable
           {...num("autoLaunches")}
         />
       </Card>
@@ -632,7 +657,8 @@ export default function App() {
 
       <Card title="Teleop">
         <Counter
-          label="Tips per match expected"
+          label="Successful launches in a match"
+          typeable
           {...num("teleLaunches")}
         />
         <Tick label="Can play defence" {...tick("playsDefence")} />
