@@ -57,3 +57,9 @@ A new card, Shooting positions, under the Launcher questions. It shows the field
 - Kept on the phone while it is being filled in (pit.tiles), cleared with the form. When the record is saved, the chosen tiles become one small JPEG (about 70 KB, tiles in yellow with their names) sent after the record like the paths. The tile list is also sent as text, for example "B3,F6".
 - In the Sheet: a new last column, Shooting Tiles, holding "Tiles B3,F6: <Drive link>". It comes after Auto Paths so no column moves. The script fills in the heading only if that cell is empty.
 - Tap handling builds on the newest list, so two quick taps never lose one.
+
+## D15. One preferred shooting tile, in orange (Asaph, 2026-12-04)
+The Shooting positions card now has two buttons: Shooting tiles (yellow) and Preferred tile (orange). In orange mode the scout taps the ONE tile the team prefers to shoot from. Tapping another tile moves the orange, tapping the orange tile clears it.
+- The preferred tile is always also a shooting tile. Choosing it adds it to the yellow tiles if it was not there. Removing it from the yellow tiles clears the preference. Clear tiles clears both.
+- Kept on the phone as pit.preferred, cleared with the form. The saved picture shows the tile in orange with a dark border, and a caption "Preferred: B3".
+- Sent as an extra "preferred" value with the tiles. In the Sheet the Shooting Tiles cell reads "Tiles B3,F6 preferred B3: <Drive link>". Older cells without "preferred" still read fine. No new column.

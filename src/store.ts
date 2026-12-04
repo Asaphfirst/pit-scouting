@@ -33,6 +33,8 @@ export interface SavedRecord {
   tiles?: PhotoState[];
   /** The chosen tiles as text, for example "B3,C3". */
   tilesText?: string;
+  /** The one preferred shooting tile, like "C4", or empty. */
+  preferredTile?: string;
 }
 
 interface State {

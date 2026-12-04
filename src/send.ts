@@ -160,6 +160,7 @@ async function sendPictures(
                 recordId: current.recordId,
                 teamNumber: current.teamNumber,
                 tiles: current.tilesText ?? "",
+                preferred: current.preferredTile ?? "",
                 data,
               },
             }

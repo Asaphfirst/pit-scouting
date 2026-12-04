@@ -552,3 +552,34 @@ li.bad {
   gap: 8px;
   font-size: 0.95rem;
 }
+
+.tile-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tile-modes button {
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+.tile-modes button.on.shoot {
+  background: #facc15;
+  border-color: #ca8a04;
+  color: #422006;
+}
+
+.tile-modes button.on.preferred {
+  background: #f97316;
+  border-color: #c2410c;
+  color: #fff;
+}
+
+.board.preferred {
+  border-color: #f97316;
+}
