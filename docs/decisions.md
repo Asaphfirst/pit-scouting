@@ -63,3 +63,6 @@ The Shooting positions card now has two buttons: Shooting tiles (yellow) and Pre
 - The preferred tile is always also a shooting tile. Choosing it adds it to the yellow tiles if it was not there. Removing it from the yellow tiles clears the preference. Clear tiles clears both.
 - Kept on the phone as pit.preferred, cleared with the form. The saved picture shows the tile in orange with a dark border, and a caption "Preferred: B3".
 - Sent as an extra "preferred" value with the tiles. In the Sheet the Shooting Tiles cell reads "Tiles B3,F6 preferred B3: <Drive link>". Older cells without "preferred" still read fine. No new column.
+
+## D16. Two label changes (Madeleine King, 2026-12-04)
+Auto: "Launches it says it can make" is now "Number of pollen scored". Teleop: "Launches per match it expects" is now "Tips per match expected". Only the words on the form changed. The Sheet column headings (Auto Launches Claimed, Teleop Launches Claimed) and the saved keys are unchanged, so no column moves and old rows still match.

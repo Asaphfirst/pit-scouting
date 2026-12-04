@@ -621,7 +621,7 @@ export default function App() {
         <Tick label="Can leave the wall" {...tick("autoLeave")} />
         <Tick label="Can park" {...tick("autoPark")} />
         <Counter
-          label="Launches it says it can make"
+          label="Number of pollen scored"
           {...num("autoLaunches")}
         />
       </Card>
@@ -632,7 +632,7 @@ export default function App() {
 
       <Card title="Teleop">
         <Counter
-          label="Launches per match it expects"
+          label="Tips per match expected"
           {...num("teleLaunches")}
         />
         <Tick label="Can play defence" {...tick("playsDefence")} />
